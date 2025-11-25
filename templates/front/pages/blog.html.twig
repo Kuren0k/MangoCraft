@@ -1,0 +1,34 @@
+{% extends "/front/layout.html.twig" %}
+{% block content %}
+
+    <section class="section">
+        <div class="container">
+            <h2 class="title">Блог Iron Gym</h2>
+            <div class="grid cols-3">
+
+                {% for post in posts %}
+                <div class="card post-card reveal">
+                    <h3><a href="/post/{{ post.id }}">{{ post.title }}</a></h3>
+                    <small>11-09-2025</small>
+                    <p>{{ post.description }}</p>
+                    <a class="btn ghost more" href="/post/{{ post.id }}">Читать</a>
+                </div>
+                {% endfor %}
+            </div>
+
+
+            <div class="center" style="margin-top:18px">
+
+                <a class="btn ghost" href="#" >1</a>
+                <a class="btn ghost" href="#" >2</a>
+                <a class="btn ghost" href="#" >3</a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+{% endblock %}
+

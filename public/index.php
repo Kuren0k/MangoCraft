@@ -1,41 +1,53 @@
 <?php
 declare(strict_types=1);
+session_start();
 
+use Dotenv\Dotenv;
+use Whoops\Handler\PrettyPageHandler;
+use Whoops\Run;
 
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
+require '../vendor/autoload.php';
+
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
+$whoops = new Run;
+$whoops->pushHandler(new PrettyPageHandler);
+$whoops->register();
+
+// Загружаем переменные окружения из .env файла
+$dotenv = Dotenv::createImmutable(dirname(__DIR__)); // dirname(__DIR__) указывает на корень проекта
+$dotenv->load();
+
+require_once '../config/settings.php';
+
+$router   = require (ROOT_PATH.'/app/bootstrap.php');
 
 
-require dirname(__DIR__) . '/vendor/autoload.php';
 
-use App\Core\Router;
-use App\Controllers\PageController;
+$request = Laminas\Diactoros\ServerRequestFactory::fromGlobals(
+    $_SERVER, $_GET, $_POST, $_COOKIE, $_FILES
+);
 
-
-if (empty($_SERVER['HTTP_HOST']) || $_SERVER['HTTP_HOST'] === 'localhost') {
-    $_SERVER['HTTP_HOST'] = 'IronGym';
-}
-$_SERVER['HTTPS'] = 'off'; // если хочешь https — поставь 'on'
+$router->map('GET', '/', 'App\Controllers\FrontController::index');
+$router->get('/blog', 'App\Controllers\FrontController::blog');
+$router->get('/post/{id}', 'App\Controllers\FrontController::showPost');
 
 
-$router = new Router();
-$pc = new PageController();
+$router->get('/login', 'App\Controllers\FrontController::showLoginForm');
+$router->post('/login', 'App\Controllers\FrontController::checkLogin');
+
+$router->get('/admin', 'App\Controllers\AdminController::index');
+
+$router->get('/admin/pages', 'App\Controllers\AdminController::pagesList');
+$router->get('/admin/page/{id}/edit', 'App\Controllers\AdminController::pageEdit');
+$router->get('/admin/page/add', 'App\Controllers\AdminController::pageAdd');
+$router->post('/admin/page/add', 'App\Controllers\AdminController::pageCreate');
+$router->post('/admin/page/update', 'App\Controllers\AdminController::pageUpdate');
 
 
-$router->get('/', fn() => $pc->home());
 
+$response = $router->dispatch($request);
 
-$router->get('/page/{slug}', fn($slug) => $pc->page($slug));
-
-
-$router->get('/blog', fn() => $pc->blogIndex());
-$router->get('/blog/page/{n}', fn($n) => $pc->blogIndex((int)$n));
-$router->get('/post/{slug}', fn($slug) => $pc->post($slug));
-
-
-$router->get('/sitemap.xml', fn() => include __DIR__ . '/sitemap.xml.php');
-$router->get('/robots.txt', fn() => readfile(__DIR__ . '/robots.txt'));
-
-
-$router->dispatch();
+// send the response to the browser
+(new Laminas\HttpHandlerRunner\Emitter\SapiEmitter)->emit($response);
