@@ -1,89 +1,73 @@
 <?php
+
 namespace App\Controllers;
 
-class AdminController {
-    private array $settings;
-    public function __construct() {
-        $this->settings = require dirname(__DIR__, 2) . '/config/settings.php';
-        session_start();
+use App\Views\AdminView;
+use Laminas\Diactoros\Response;
+use Laminas\Diactoros\Response\RedirectResponse;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+
+class AdminController
+{
+    private AdminView $adminView;
+
+    public function __construct(AdminView $adminView)
+    {
+        $this->adminView = $adminView;
     }
 
-    private function isAuth(): bool {
-        return !empty($_SESSION[$this->settings['admin']['session_key']]);
-    }
-
-    private function csrfToken(): string {
-        $key = $this->settings['admin']['csrf_key'];
-        if (empty($_SESSION[$key])) $_SESSION[$key] = bin2hex(random_bytes(16));
-        return $_SESSION[$key];
-    }
-
-    private function checkCsrf(): void {
-        $key = $this->settings['admin']['csrf_key'];
-        if (($_POST['csrf'] ?? '') !== ($_SESSION[$key] ?? '')) {
-            http_response_code(403);
-            exit('CSRF failed');
+    private function requireLogin(): ?ResponseInterface
+    {
+        if (!isset($_SESSION['username'])) {
+            return new RedirectResponse('/login');
         }
+        return null;
     }
 
-    public function handle(): void {
-        $action = $_GET['a'] ?? 'index';
-
-        if ($action === 'logout') {
-            session_destroy();
-            header('Location: ?'); exit;
-        }
-
-        if ($this->isAuth()) {
-            if ($action === 'save') $this->save();
-            $this->dashboard();
-        } else {
-            if ($action === 'login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
-                $this->login();
-            } else {
-                $this->loginForm();
-            }
-        }
+    private function send(string $html): ResponseInterface
+    {
+        $response = new Response();
+        $response->getBody()->write($html);
+        return $response;
     }
 
-    private function login(): void {
-        $login = $_POST['login'] ?? '';
-        $pass = $_POST['password'] ?? '';
-        $this->checkCsrf();
-        $cfg = $this->settings['admin'];
+    public function index(ServerRequestInterface $request): ResponseInterface
+    {
+        if ($r = $this->requireLogin()) return $r;
 
-        if ($login === $cfg['login'] && password_verify($pass, $cfg['password_hash'])) {
-            $_SESSION[$cfg['session_key']] = true;
-            header('Location: ?'); exit;
-        }
-        $error = 'Неверные учётные данные';
-        include $this->settings['paths']['views'] . '/admin/login.php';
+        return $this->send($this->adminView->renderDashboard());
     }
 
-    private function loginForm(): void {
-        $error = null;
-        include $this->settings['paths']['views'] . '/admin/login.php';
+    public function editPage(ServerRequestInterface $request, array $args): ResponseInterface
+    {
+        if ($r = $this->requireLogin()) return $r;
+
+        $page = $args['page'];
+        $file = ROOT_PATH . "/data/$page.json";
+
+        if (!file_exists($file)) file_put_contents($file, "{}");
+
+        $json = json_decode(file_get_contents($file), true);
+
+        return $this->send(
+            $this->adminView->renderEditor($page, $json, isset($_GET['saved']))
+        );
     }
 
-    private function dashboard(): void {
-        $root = $this->settings['paths']['content'];
-        $pages = glob($root . '/pages/*.md');
-        $posts = glob($root . '/posts/*.md');
-        $csrf = $this->csrfToken();
-        include $this->settings['paths']['views'] . '/admin/editor.php';
+    public function savePage(ServerRequestInterface $request, array $args): ResponseInterface
+    {
+        $page = $args['page'];
+        $file = ROOT_PATH . "/data/$page.json";
+
+        $data = $request->getParsedBody();
+
+        file_put_contents(
+            $file,
+            json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+        );
+
+        return new RedirectResponse("/admin/edit/$page?saved=1");
     }
 
-    private function save(): void {
-        $this->checkCsrf();
-        $path = $_POST['path'] ?? '';
-        $content = $_POST['content'] ?? '';
-
-        $contentRoot = $this->settings['paths']['content'];
-        $real = realpath($path) ?: '';
-        if (!$real || !str_starts_with($real, realpath($contentRoot))) {
-            http_response_code(400); exit('Bad path');
-        }
-        file_put_contents($real, $content);
-        header('Location: ?saved=1'); exit;
-    }
 }

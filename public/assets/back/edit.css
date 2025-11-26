@@ -1,0 +1,86 @@
+.edit-wrapper {
+    width: 700px;
+    margin: 40px auto;
+    background: rgba(0, 10, 0, 0.6);
+    border: 2px solid #8400ff;
+    box-shadow: 0 0 25px #5e00ff;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+
+.edit-title {
+    text-align: center;
+    color: #5e00ff;
+    margin-bottom: 20px;
+}
+
+.edit-subtitle {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    color: #5500ff;
+    font-size: 22px;
+}
+
+
+.edit-label {
+    color: #8400ff;
+    margin-top: 10px;
+    display: block;
+}
+
+.edit-input, .edit-textarea {
+    width: 100%;
+    background: black;
+    border: 1px solid #7b00ff;
+    padding: 10px;
+    color: #ff00f2;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.edit-input:focus,
+.edit-textarea:focus {
+    box-shadow: 0 0 10px #4000ff;
+}
+
+.edit-textarea {
+    min-height: 80px;
+}
+
+
+.ph-block {
+    border: 1px solid #5500ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 10px #5500ff;
+}
+
+
+.edit-save-btn {
+    width: 100%;
+    background: #5e00ff;
+    color: black;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-save-btn:hover {
+    box-shadow: 0 0 20px #9900ff;
+}
+
+
+.edit-alert {
+    padding: 10px;
+    background: #0d004c;
+    border: 1px solid #9900ff;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #8400ff;
+    border-radius: 10px;
+}

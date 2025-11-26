@@ -1,0 +1,63 @@
+{% extends "back/layout.html.twig" %}
+
+{% block content %}
+
+    <link rel="stylesheet" href="/assets/back/wysiwyg.css">
+
+    <div class="wysiwyg-wrapper">
+
+        <h1 class="wysiwyg-title">Редактирование страницы: О нас</h1>
+
+        <div id="editable-area">
+
+            <section class="section">
+                <h2 class="title editable" data-key="title">{{ data.title }}</h2>
+                <p class="section-text editable" data-key="description">{{ data.description }}</p>
+                <p class="section-text editable" data-key="intro">{{ data.intro }}</p>
+            </section>
+
+            <section class="section philosophy">
+                <h2 class="title">Философия</h2>
+
+                <div class="grid cols-3">
+                    {% for item in data.philosophy %}
+                        <div class="card">
+                            <img src="{{ item.icon }}" class="editable-img" data-key="philosophy.{{ loop.index0 }}.icon">
+
+                            <h3 class="editable" data-key="philosophy.{{ loop.index0 }}.title">
+                                {{ item.title }}
+                            </h3>
+
+                            <p class="editable" data-key="philosophy.{{ loop.index0 }}.text">
+                                {{ item.text }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="section">
+                <blockquote class="editable" data-key="quote">{{ data.quote }}</blockquote>
+            </section>
+
+        </div>
+
+        <form id="saveForm" action="/admin/save/about" method="post">
+            <input type="hidden" name="json" id="jsonInput">
+            <button class="save-button">💾 Сохранить</button>
+        </form>
+
+    </div>
+
+    <div id="imageUploadModal" class="modal">
+        <div class="modal-content">
+            <h3>Загрузка изображения</h3>
+            <input type="file" id="imageFile">
+            <button id="uploadBtn">Загрузить</button>
+            <button id="closeModal">Отмена</button>
+        </div>
+    </div>
+
+    <script src="/assets/back/wysiwyg.js"></script>
+
+{% endblock %}

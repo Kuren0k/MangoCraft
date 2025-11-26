@@ -3,36 +3,44 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title><?= Util::e($title) ?></title>
-    <meta name="description" content="<?= Util::e($desc) ?>">
+    <title>{{ page.title ?? "MangoCraft" }}</title>
+
+    <meta name="description" content="{{ page.description ?? '' }}">
     <link rel="stylesheet" href="/assets/style.css">
 </head>
+
 <body>
+
 <header class="navbar">
     <div class="container bar">
+
         <div class="logo">
             <a href="/">
-                <img src="/assets/media/logo.png" alt="Iron Gym" class="logo-img">
+                <img src="/assets/media/logo.png" alt="MangoCraft" class="logo-img">
             </a>
         </div>
+
         <nav class="nav">
-            <a href="/page/about">О нас</a>
-            <a href="/page/schedule">Расписание</a>
-            <a href="/page/pricing">Абонементы</a>
+            <a href="/about">О нас</a>
+            <a href="/pricing">Донат</a>
             <a href="/blog">Блог</a>
-            <a href="/page/gym">Наш зал</a>
-            <a href="/page/trainers">Тренеры</a>
-            <a class="btn btn-login" href="/admin">Вход</a>
+            <a href="/trainers">Создатели</a>
+
+            {% if session.username %}
+                <a class="btn btn-login" href="/admin">Админка</a>
+            {% else %}
+                <a class="btn btn-login" href="/login">Вход</a>
+            {% endif %}
         </nav>
+
     </div>
 </header>
-{% block content %}
-{% endblock %}
-<?= $content ?? '' ?>
+
+{% block content %}{% endblock %}
 
 <footer>
     <div class="container">
-        <p>© <?= date('Y') ?> Iron Gym <a href="/sitemap.xml.php"></a></p>
+        <p>© {{ "now"|date("Y") }} MangoCraft</p>
     </div>
 </footer>
 

@@ -1,7 +1,7 @@
 
 <section class="section">
     <div class="container">
-        <h2 class="title">Блог Iron Gym</h2>
+        <h2 class="title">Блог MangoCraft</h2>
         <div class="grid cols-3">
             <?php foreach ($items as $it): ?>
                 <div class="card post-card reveal">

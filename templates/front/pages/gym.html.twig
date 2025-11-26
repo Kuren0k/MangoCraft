@@ -1,0 +1,23 @@
+{% extends "front/layout.html.twig" %}
+
+{% block content %}
+
+    <section class="section reveal">
+        <h2 class="title">{{ page.title }}</h2>
+        <p class="section-text">{{ page.description }}</p>
+    </section>
+
+    <section class="section reveal craft-gallery">
+
+        <div class="craft-grid">
+            {% for item in page.images %}
+                <div class="craft-photo-card">
+                    <img src="{{ item.url }}" alt="{{ item.caption }}">
+                    <p class="craft-caption">{{ item.caption }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+    </section>
+
+{% endblock %}

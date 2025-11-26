@@ -1,0 +1,20 @@
+{% extends "front/layout.html.twig" %}
+
+{% block content %}
+    <section class="section reveal">
+        <h2 class="title">{{ page.title }}</h2>
+        <p class="section-text">{{ page.description }}</p>
+
+        <div class="grid cols-3 big-cards">
+            {% for trainer in page.trainers %}
+                <div class="card reveal">
+                    <div class="card-img small">
+                        <img src="{{ trainer.image }}" alt="{{ trainer.name }}">
+                    </div>
+                    <h3>{{ trainer.name }}</h3>
+                    <p>{{ trainer.text }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

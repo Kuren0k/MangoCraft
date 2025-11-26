@@ -1,6 +1,6 @@
 {
-  "name": "iron-gym/flat-file-cms",
-  "description": "flat-file CMS for Iron Gym site",
+  "name": "mangocraft/flat-file-cms",
+  "description": "flat-file CMS for MangoCraft site",
   "type": "project",
   "require": {
     "php" : "^8",

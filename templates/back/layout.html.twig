@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% if title is defined %}
+            {{ title }} — Панель управления MangoCraft
+        {% else %}
+            Панель управления — MangoCraft
+        {% endif %}
+    </title>
+
+    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/back/dashboard.css">
+    <link rel="stylesheet" href="/assets/back/edit.css">
+
+</head>
+
+<body>
+
+<header class="admin-header">
+    <div class="admin-container">
+
+        <a href="/" class="admin-logo-home">
+            <img src="/assets/media/logo.png" alt="Cyber Team" class="logo-img">
+        </a>
+
+        <h1 class="admin-title">Панель управления MangoCraft</h1>
+
+        <nav class="admin-nav">
+            <a href="/admin" class="admin-link">Главная</a>
+            <a href="/admin/edit/about" class="admin-link">О нас</a>
+            <a href="/admin/edit/trainers" class="admin-link">Создатели</a>
+            <a href="/admin/edit/blog" class="admin-link">Блог</a>
+            <a href="/logout" class="admin-btn-logout">Выйти</a>
+        </nav>
+
+    </div>
+</header>
+
+<main class="admin-main">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

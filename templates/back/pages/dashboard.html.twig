@@ -1,0 +1,34 @@
+{% extends "back/layout.html.twig" %}
+
+{% block content %}
+
+    <section class="admin-welcome">
+        <h2>Добро пожаловать, администратор!</h2>
+        <p>Выберите страницу слева, чтобы начать редактирование.</p>
+    </section>
+
+    <div class="cards-grid">
+
+        <a href="/admin/edit/about" class="card-admin">
+            <h3>О нас</h3>
+            <p>Редактирование страницы</p>
+        </a>
+
+        <a href="/admin/edit/trainers" class="card-admin">
+            <h3>Создатели</h3>
+            <p>Редактирование страницы</p>
+        </a>
+
+        <a href="/admin/edit/pricing" class="card-admin">
+            <h3>Донат</h3>
+            <p>Управление донатом</p>
+        </a>
+
+        <a href="/admin/edit/blog" class="card-admin">
+            <h3>Блог</h3>
+            <p>Управление статьями</p>
+        </a>
+
+    </div>
+
+{% endblock %}

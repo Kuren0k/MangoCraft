@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Вход — MangoCraft Admin</title>
+
+
+    <link rel="stylesheet" href="/assets/style.css">
+
+
+    <link rel="stylesheet" href="/assets/back/login.css">
+</head>
+
+<body>
+
+<div id="auth">
+
+    <div class="auth-box">
+
+        <div class="auth-logo">
+            <a href="/"><img src="/assets/media/logo.png" alt="IronGym"></a>
+        </div>
+
+        <h1 class="auth-title">Вход</h1>
+        <p class="auth-subtitle">Авторизуйтесь для доступа к панели управления</p>
+
+        {% if app.request.get('error') %}
+            <div class="error-box">Неверный логин или пароль</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+
+            <input
+                    class="auth-input"
+                    name="username"
+                    type="text"
+                    placeholder="Логин"
+                    required
+            >
+
+            <input
+                    class="auth-input"
+                    name="password"
+                    type="password"
+                    placeholder="Пароль"
+                    required
+            >
+
+            <button class="login-btn" type="submit">
+                Войти
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

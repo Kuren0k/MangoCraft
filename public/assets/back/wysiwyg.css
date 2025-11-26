@@ -1,0 +1,52 @@
+.wysiwyg-wrapper {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(0, 20, 0, 0.6);
+    box-shadow: 0 0 25px rgba(115, 0, 255, 0.2);
+    color: #4800ff;
+}
+
+.wysiwyg-title {
+    color: #4800ff;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #2f00ff;
+}
+
+.editable, .editable-img {
+    cursor: text;
+    border: 1px dashed rgba(72, 0, 255, 0.4);
+    padding: 4px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.editable:hover, .editable-img:hover {
+    background: rgba(0, 4, 255, 0.1);
+}
+
+.editable-img {
+    cursor: pointer;
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+}
+
+.save-button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    background: #3700ff;
+    color: #001800;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(47, 0, 255, 0.5);
+    transition: 0.3s;
+}
+
+.save-button:hover {
+    background: #4800ff;
+    box-shadow: 0 0 40px rgba(55, 0, 255, 0.8);
+}

@@ -81,48 +81,6 @@ document.querySelectorAll('.card').forEach((card) => {
 
 
 
-function createGlowParticle() {
-    const particle = document.createElement('div');
-    particle.className = 'glow-particle';
-    particle.style.left = Math.random() * 100 + 'vw';
-    particle.style.top = Math.random() * 100 + 'vh';
-    particle.style.width = particle.style.height = Math.random() * 6 + 4 + 'px';
-    particle.style.opacity = 0.1 + Math.random() * 0.6;
-    document.body.appendChild(particle);
-
-    particle.animate([
-        { transform: `translateY(0) scale(1)`, opacity: particle.style.opacity },
-        { transform: `translateY(${Math.random() * 50 - 25}px) scale(${1 + Math.random() * 0.4})`, opacity: 0.1 + Math.random() * 0.5 }
-    ], {
-        duration: 4000 + Math.random() * 3000,
-        iterations: Infinity,
-        direction: 'alternate',
-        easing: 'ease-in-out'
-    });
-}
-for (let i = 0; i < 25; i++) createGlowParticle();
-
-
-
-const dumbbellSrc = '/assets/media/dumbbell.png';
-const plateSrc = '/assets/media/plate.png';
-
-function createFallingItem() {
-    const item = document.createElement('img');
-    item.src = Math.random() > 0.5 ? dumbbellSrc : plateSrc;
-    item.className = 'falling-item';
-    item.style.left = Math.random() * 100 + 'vw';
-    item.style.width = 25 + Math.random() * 40 + 'px';
-    item.style.opacity = 0.5 + Math.random() * 0.5;
-    item.style.animationDuration = 8 + Math.random() * 6 + 's';
-    item.style.animationDelay = Math.random() * 3 + 's';
-    item.style.transform = `rotate(${Math.random() * 360}deg)`;
-    document.body.appendChild(item);
-    setTimeout(() => item.remove(), 16000);
-}
-setInterval(createFallingItem, 350);
-
-
 
 const cursorGlow = document.createElement('div');
 cursorGlow.id = 'cursor-glow';

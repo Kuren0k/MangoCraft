@@ -1,0 +1,31 @@
+{% extends "front/layout.html.twig" %}
+
+{% block content %}
+
+    <section class="section reveal">
+    <h2 class="title">{{ page.title }}</h2>
+    <p class="section-text">{{ page.description }}</p>
+
+    <div class="pricing-table reveal">
+        <table class="neon-table">
+            <thead>
+            <tr>
+                <th>Привилегии</th>
+                <th>Цена / Час</th>
+                <th>Описания</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for plan in page.plans %}
+                <tr>
+                    <td><strong>{{ plan.name }}</strong></td>
+                    <td>{{ plan.price }}</td>
+                    <td>{{ plan.details }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}
