@@ -7,7 +7,7 @@ define('TEMPLATES_PATH', ROOT_PATH . '/templates');
 
 return $param = [
     'site' => [
-        'name' => 'Cyber Team',
+        'name' => 'Mango Craft',
         'base_url' => '',
         'timezone' => 'Europe/Bucharest',
         'items_per_page' => 10,
