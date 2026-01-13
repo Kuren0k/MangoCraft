@@ -1,0 +1,21 @@
+{
+  "title": "Наши создатели нюхали жопу",
+  "description": "Герои, Боги, Самые Лучшие в мире люди и всё это - Мы",
+  "trainers": [
+    {
+      "name": "kuren0k",
+      "image": "/assets/media/trainers/nikitka.png",
+      "text": "Лучший друг, который раздаёт советы как самурайские роллы."
+    },
+    {
+      "name": "Ваше Пельмейшиство",
+      "image": "/assets/media/trainers/pele.png",
+      "text": "Близкий человек основателя и хранитель баланса на сервере."
+    },
+    {
+      "name": "Shusha",
+      "image": "/assets/media/trainers/deniska.png",
+      "text": "Призрак, мастер исчезать в моменты, когда нужен."
+    }
+  ]
+}

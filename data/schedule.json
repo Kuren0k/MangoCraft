@@ -1,0 +1,21 @@
+{
+  "title": "Расписание тренировок",
+  "description": "Групповые тренировки и специальные классы.",
+  "table": [
+    {
+      "time": "07:00",
+      "class": "Cross Strength",
+      "trainer": "Джон"
+    },
+    {
+      "time": "12:00",
+      "class": "Functional Core",
+      "trainer": "Арнольд Шварценеггер"
+    },
+    {
+      "time": "19:00",
+      "class": "Crossfit",
+      "trainer": "Игорь Ковалёв"
+    }
+  ]
+}

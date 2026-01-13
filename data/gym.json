@@ -1,0 +1,22 @@
+{
+  "title": "Наша команда — Cyber Team",
+  "description": "Современная команда по Minecraft.",
+  "images": [
+    {
+      "url": "/assets/media/gym1.jpg",
+      "caption": "Зона свободных весов"
+    },
+    {
+      "url": "/assets/media/gym2.jpg",
+      "caption": "Кардиозона"
+    },
+    {
+      "url": "/assets/media/gym3.jpg",
+      "caption": "Тренажёры для ног"
+    },
+    {
+      "url": "/assets/media/gym4.jpg",
+      "caption": "Функциональная зона"
+    }
+  ]
+}
